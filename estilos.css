@@ -1,11 +1,11 @@
 @font-face { font-family: Bricolage; src: url(lib/bricolage.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
 :root {
-  --verde: #1E5B47; --tinta: #16352B; --suave: #55695F; --niebla: #EAF0EC;
+  --verde: #1E5B47; --tinta: #16352B; --suave: #55695F; --niebla: #EAF0EC; --crema: #FBF7EE;
   --linea: #CFDBD3; --retama: #F9C623; --rojo: #8F2D1F; --blanco: #fff;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: #F1F7F0; color: var(--tinta); font: 400 1rem/1.5 Bricolage, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--crema); color: var(--tinta); font: 400 1rem/1.5 Bricolage, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--retama); outline-offset: 2px; box-shadow: 0 0 0 2px var(--tinta); }
@@ -119,8 +119,8 @@ dialog h2 { margin: .25rem 3rem 1rem 0; font-size: 1.375rem; }
 
 /* ===== Color, dibujos y movimiento ===== */
 :root {
-  --cielo: #C9E7EE; --cielo-f: #4E9FB5; --sol: #FDE59A; --sol-f: #F2AF0D; --coral: #FBC9BA; --coral-f: #E56B55;
-  --hoja: #C8E5CC; --hoja-f: #4F9A68; --lila: #DDD3F5; --lila-f: #8A72CC;
+  --cielo: #D7E8E6; --cielo-f: #4E9FB5; --sol: #F9E9BF; --sol-f: #F2AF0D; --coral: #F6D6C8; --coral-f: #E56B55;
+  --hoja: #D3E5CF; --hoja-f: #4F9A68; --lila: #E7DFEE; --lila-f: #8A72CC;
   --resorte: cubic-bezier(.2, 1.4, .4, 1); --sale: cubic-bezier(.2, .8, .2, 1);
 }
 .cielo { --fondo: var(--cielo); --fuerte: var(--cielo-f); } .sol { --fondo: var(--sol); --fuerte: var(--sol-f); }
@@ -148,9 +148,9 @@ input, select { border-radius: 12px; }
 @keyframes vapor { 0% { transform: translateY(6px); opacity: 0; } 50% { opacity: .9; } 100% { transform: translateY(-6px); opacity: 0; } }
 
 /* Paisaje */
-.manana { --alto: #BFE6F0; --astro: #FFE07A; --halo: #E4F2DC; --monte: #86A9BE; --l1: #A9D3A0; --l2: #6FB07C; --sobre: var(--tinta); }
-.tarde { --alto: #FFD9A0; --astro: #F98F5B; --halo: #FFC98A; --monte: #B58AA5; --l1: #D9B95B; --l2: #7FA55C; --sobre: var(--tinta); }
-.noche { --alto: #2A3566; --astro: #FFF3C9; --halo: #3D4A80; --monte: #4C5A92; --l1: #2F5B6B; --l2: #22584F; --sobre: #fff; }
+.manana { --alto: #E3EDE0; --astro: #FBE3A6; --halo: #F0EED6; --monte: #C6D6CB; --l1: #CBDDC4; --l2: #A9C6A8; --sobre: var(--tinta); }
+.tarde { --alto: #F8E5D0; --astro: #F3AD85; --halo: #FAD8B9; --monte: #DCC3B8; --l1: #DDD0A8; --l2: #B4BE95; --sobre: var(--tinta); }
+.noche { --alto: #243B45; --astro: #FFF3C9; --halo: #355059; --monte: #37535B; --l1: #2F5653; --l2: #28504A; --sobre: #fff; }
 .portada, .jornada { background: var(--alto); color: var(--sobre); position: relative; overflow: hidden; isolation: isolate; }
 .portada { min-height: 21rem; padding: 2rem 1.25rem; border-radius: 0 0 32px 32px; }
 .portada h1 { margin-top: 0; font-size: 2.75rem; line-height: 1; font-weight: 750; }
@@ -159,12 +159,19 @@ input, select { border-radius: 12px; }
 .portada.baja h1 { font-size: 2.125rem; max-width: 9ch; }
 .paisaje { position: absolute; inset: auto 0 0; width: 100%; height: 100%; z-index: -1; }
 .paisaje .astro { fill: var(--astro); } .paisaje .halo { fill: var(--halo); animation: latir 5s ease-in-out infinite alternate; animation-delay: var(--t); transform-origin: 322px 62px; }
-.paisaje .monte { fill: var(--monte); } .paisaje .nieve { fill: #fff; opacity: .92; }
+.paisaje .monte { fill: var(--monte); }
 .paisaje .l1 { fill: var(--l1); } .paisaje .l2 { fill: var(--l2); } .paisaje .l3 { fill: var(--verde); }
-.paisaje .nube { fill: #fff; opacity: .75; animation: nube 16s ease-in-out infinite alternate; animation-delay: var(--t); } .paisaje .n2 { animation-duration: 23s; animation-direction: alternate-reverse; }
+.paisaje .nube { fill: #fff; opacity: .6; animation: nube 16s ease-in-out infinite alternate; animation-delay: var(--t); } .paisaje .n2 { animation-duration: 23s; animation-direction: alternate-reverse; }
 .paisaje .estrella { fill: #fff; animation: vapor 0s, brillar 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--t) + var(--i) * .6s); }
 .rama { fill: var(--retama); animation: mecer 4.4s ease-in-out infinite alternate; animation-delay: calc(var(--t) + var(--i) * -.9s); }
-.tallo { fill: none; stroke: var(--verde); stroke-width: 3; stroke-linecap: round; } .fino { stroke-width: 1.8; }
+.tallo { fill: none; stroke: var(--verde); stroke-width: 3; stroke-linecap: round; } .fino { stroke-width: 1.8; } .noche .tallo { stroke: #7FA98F; }
+.sombra { fill: var(--tinta); opacity: .14; } .tabla { fill: #B78A62; }
+.toalla { fill: #FFF9EC; } .banda { fill: #EDB9A2; } .rollo { fill: none; stroke: #D9C9AE; stroke-width: 2.2; stroke-linecap: round; }
+.vidrio { fill: #F6E3BC; } .aceite { fill: #E0A23E; } .corcho { fill: #8E6543; } .brillo { stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .75; }
+.p1 { fill: #4F6259; } .p2 { fill: #7C8F85; } .p3 { fill: #5F736A; } .p4 { fill: #94A59B; } .luz { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: .35; }
+.noche .p1 { fill: #7F938A; } .noche .p2 { fill: #A9BAB1; } .noche .p3 { fill: #8FA299; } .noche .p4 { fill: #C0CEC6; }
+.posada { fill: var(--retama); }
+.humo { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; animation: vapor 3.4s ease-in-out infinite; animation-delay: var(--t); } .h2 { animation-delay: calc(var(--t) + 1s); }
 @keyframes mecer { from { transform: rotate(-3.5deg); } to { transform: rotate(4.5deg); } }
 @keyframes latir { from { transform: scale(.92); } to { transform: scale(1.12); } }
 @keyframes nube { from { transform: translateX(-16px); } to { transform: translateX(26px); } }
@@ -178,7 +185,7 @@ input, select { border-radius: 12px; }
 .avance .mini { width: 100%; margin-bottom: .5rem; } .avance .flor { flex: 1; max-width: 3.5rem; height: auto; }
 .avance b { font-size: 1.1875rem; } .avance span:last-child { color: var(--suave); }
 .mini { display: flex; gap: .1875rem; } .mini .flor { width: 1.125rem; }
-.flor.falta { fill: #CBDDD0; --centro: #F1F7F0; }
+.flor.falta { fill: #DCDCCB; --centro: var(--crema); }
 .fila { display: flex; gap: .75rem; overflow-x: auto; margin: 0 -1.25rem; padding: .25rem 1.25rem 1rem; scroll-snap-type: x proximity; scroll-padding: 1.25rem; scrollbar-width: none; }
 .fila button { flex: 0 0 9rem; scroll-snap-align: start; display: grid; justify-items: start; align-content: start; text-align: left; line-height: 1.25; padding: 1rem; border: 0; border-radius: 20px; background: var(--fondo); }
 .fila .dibujo { width: 4.5rem; margin-bottom: .75rem; } .fila b { min-height: 2.5em; } .fila span { margin-top: .25rem; }
@@ -256,6 +263,7 @@ dialog { border-radius: 26px; padding: 1.5rem; } dialog[open] { animation: subir
 .entra { animation: llegar .3s var(--sale); } .brota { animation: subir .4s var(--sale); }
 @keyframes llegar { from { opacity: .2; transform: translateY(10px); } }
 .entrada form { margin-top: 1.75rem; }
+.entrada .paisaje { height: auto; aspect-ratio: 5 / 3; min-height: 78%; } .entrada .portada p { max-width: 20ch; }
 @media (min-width: 60rem) { .duena .gente { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 40rem) {
   .jornada { min-height: 21rem; } .cuentas { margin-top: 9.5rem; }
