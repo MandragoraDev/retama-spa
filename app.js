@@ -53,6 +53,18 @@
   const momento = () => { const h = new Date().getHours(); return h >= 6 && h < 12 ? 'manana' : h >= 12 && h < 18 ? 'tarde' : 'noche'; };
   const saludo = () => ({ manana: 'Buenos días', tarde: 'Buenas tardes', noche: 'Buenas noches' }[momento()]);
 
+  // Aceite, piedras calientes y toallas: lo que dice a primera vista que esto es un spa.
+  const BANDEJA = `<g class="spa">
+    <ellipse class="sombra" cx="256" cy="203" rx="112" ry="9"/>
+    <g class="toalla"><rect x="284" y="172" width="66" height="26" rx="13"/><rect x="290" y="147" width="54" height="26" rx="13"/>
+      <path class="banda" d="M326 172h9v26h-9zM322 147h8v26h-8z"/><path class="rollo" d="M297 178a7 7 0 1 0 7 7 4 4 0 1 0-4 4M303 153a7 7 0 1 0 7 7 4 4 0 1 0-4 4"/></g>
+    <g class="frasco"><rect class="corcho" x="185" y="131" width="14" height="12" rx="3"/><path class="vidrio" d="M184 142h16v7c8 4 12 10 12 19v21a9 9 0 0 1-9 9h-22a9 9 0 0 1-9-9v-21c0-9 4-15 12-19z"/><path class="aceite" d="M172 171h40v18a9 9 0 0 1-9 9h-22a9 9 0 0 1-9-9z"/><path class="brillo" d="M179 164v22"/></g>
+    <g class="piedras"><ellipse class="p1" cx="248" cy="187" rx="34" ry="12"/><ellipse class="p2" cx="250" cy="167" rx="26" ry="10.500"/><ellipse class="p3" cx="246" cy="149" rx="19" ry="8.500"/><ellipse class="p4" cx="249" cy="134" rx="12.500" ry="7"/>
+      <path class="luz" d="M226 182q9-5 20-5M234 163q7-4 15-4M236 146q5-3 10-3"/><use href="#flor" class="posada" x="237" y="108" width="24" height="24"/></g>
+    <path class="humo" d="M226 126q-7-8 0-16t0-16"/><path class="humo h2" d="M276 130q-7-8 0-16t0-16"/>
+    <rect class="tabla" x="150" y="197" width="212" height="9" rx="4.500"/>
+  </g>`;
+
   // Paisaje con ramas de retama que se mecen; el cielo cambia según la hora.
   const rama = (x, y, alto, inclina, i) => {
     const flores = [[0, 0, 1], [-9, .18, .8], [8, .26, .9], [-7, .42, .7], [9, .5, .65]];
@@ -60,14 +72,15 @@
       <path class="tallo" d="M0 0Q${alto * .07} ${-alto * .5} 0 ${-alto}"/>
       ${flores.map(([dx, t, k]) => `<path class="tallo fino" d="M${alto * .03} ${-alto * (1 - t) + 14}L${dx} ${-alto * (1 - t)}"/><use href="#flor" x="${dx - 11 * k}" y="${-alto * (1 - t) - 11 * k}" width="${22 * k}" height="${22 * k}"/>`).join('')}</g></g>`;
   };
-  const paisaje = () => `<svg class="paisaje" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  const paisaje = (bandeja = true) => `<svg class="paisaje" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     ${momento() === 'noche' ? [[40, 40], [92, 22], [150, 58], [210, 26], [262, 66], [352, 96], [24, 92]].map(([x, y], i) => `<circle class="estrella" style="--i:${i}" cx="${x}" cy="${y}" r="1.8"/>`).join('') : `
     <g class="nube"><ellipse cx="236" cy="30" rx="26" ry="8"/><ellipse cx="250" cy="24" rx="15" ry="9"/></g><g class="nube n2"><ellipse cx="230" cy="74" rx="24" ry="7"/><ellipse cx="218" cy="68" rx="13" ry="8"/></g>`}
     <circle class="halo" cx="322" cy="62" r="42"/><circle class="astro" cx="322" cy="62" r="27"/>
-    <path class="monte" d="M120 200 214 104l22 20 26-30 78 106z"/><path class="nieve" d="m214 104-26 27 14-4 10 9 10-10 8 5 6-7zM262 94l-24 28 13-3 9 9 10-8 14 5z"/>
-    <path class="loma l1" d="M0 168q90-46 190-10t210-18v100H0z"/><path class="loma l2" d="M0 196q110-38 220-4t180-16v64H0z"/>
-    ${rama(300, 236, 92, -9, 0)}${rama(330, 240, 118, 3, 1)}${rama(362, 238, 98, 9, 2)}${rama(388, 240, 74, 13, 3)}${rama(268, 240, 58, -13, 4)}
-    <path class="loma l3" d="M0 226q120-16 230-2t170-8v24H0z"/></svg>`;
+    <path class="monte" d="M120 190 214 104l22 18 26-26 78 94z"/>
+    <path class="loma l1" d="M0 158q90-40 190-8t210-20v110H0z"/><path class="loma l2" d="M0 184q120-26 230-6t170-14v76H0z"/>
+    ${rama(338, 200, 104, 12, 0)}${rama(318, 200, 78, -4, 1)}
+    ${bandeja ? BANDEJA : ''}
+    <path class="loma l3" d="M0 226q120-12 230-2t170-6v24H0z"/></svg>`;
 
   // Lluvia corta de pétalos para celebrar algo que la persona acaba de lograr.
   function petalos(el) {
@@ -122,7 +135,7 @@
   function entrada() {
     const n = Datos.negocio();
     return `<main class="entrada">
-      <div class="portada ${momento()}">${paisaje()}<h1>${esc(n.nombre)}</h1><p>Reserva tu cita y junta sellos en cada visita.</p></div>
+      <div class="portada ${momento()}">${paisaje()}<h1>${esc(n.nombre)}</h1><p>Masajes y faciales para bajar el ritmo.</p></div>
       ${e.qr ? '<p class="nota">Escribe tus datos y tu sello se guarda en tu tarjeta.</p>' : ''}
       <form data-f="entrar">
         <label>Tu nombre<input name="nombre" autocomplete="name" required maxlength="60"></label>
@@ -223,7 +236,7 @@
           <button class="enlace peligro" data-a="cancelar" data-id="${x.id}">Cancelar</button></div>`}</div></li>`;
     }).join('');
     const vuelta = 163.4;
-    return `<section class="jornada ${momento()}">${paisaje()}<h1>${nombreDia(e.diaAgenda)}</h1>
+    return `<section class="jornada ${momento()}">${paisaje(false)}<h1>${nombreDia(e.diaAgenda)}</h1>
         <div class="cuentas"><div class="aro"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="lleno" cx="32" cy="32" r="26" style="stroke-dasharray:${citas.length ? hechas / citas.length * vuelta : 0} ${vuelta}"/></svg><b>${hechas}/${citas.length}</b></div>
         <p>${citas.length ? `<b>${sigue ? `${sigue.hora}, ${esc(pila(Datos.clienta(sigue.clienta).nombre))}` : 'Terminaste el día'}</b><span>${sigue ? yaPaso(sigue) ? 'falta marcarla como atendida' : 'es la que sigue' : 'Todas las citas atendidas'}. Bs ${total} en total</span>`
           : `<b>Sin citas este día</b><span>${Datos.abierto(e.diaAgenda) ? 'Tienes el día libre' : 'El spa está cerrado'}</span>`}</p></div></section>

@@ -1,6 +1,6 @@
 // Deja la app instalable y disponible sin internet.
 // Primero intenta la red, así los cambios que subas se ven enseguida.
-const CACHE = 'spa-demo-v3';
+const CACHE = 'spa-demo-v4';
 const ARCHIVOS = ['./', 'index.html', 'estilos.css', 'datos.js', 'app.js', 'manifest.json',
   'lib/qrcode.js', 'lib/bricolage.woff2', 'iconos/icono-192.png', 'iconos/icono-512.png'];
 
